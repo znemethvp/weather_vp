@@ -147,7 +147,7 @@
         }
 
         /* =========================================================
-           SZIMMETRIKUS FELSŐ SZEKCIÓ (KÖZÉPRE IGAZÍTOTT FŐ ADATOKKAL)
+           SZIMMETRIKUS FELSŐ SZEKCIÓ (HORIZONTÁLISAN ÉS VERTIKÁLISAN IS KÖZÉPEN)
            ========================================================= */
         .content-layer {
             position: relative;
@@ -187,18 +187,25 @@
             margin: 6px 0;
         }
 
-        /* Felső fő sor mindkét oszlopban középre igazítva */
+        /* Vertikálisan és horizontálisan is középre igazító fő blokk */
+        .hero-center-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
         .col-hero {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 145px;
         }
 
         #clock {
             font-size: 148px;
             font-weight: 300;
-            line-height: 0.9;
+            line-height: 0.92;
             letter-spacing: -4px;
             text-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
         }
@@ -215,14 +222,14 @@
         .temp-main {
             font-size: 148px;
             font-weight: 300;
-            line-height: 0.9;
+            line-height: 0.92;
             letter-spacing: -4px;
             text-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
         }
 
-        /* Középső alcím sor szintén középre igazítva mindkét blokkban */
+        /* Alcím sor mindkét blokkban középre igazítva */
         .col-subtitle {
-            margin: 10px 0 14px 0;
+            margin-top: 12px;
             text-align: center;
         }
         #date {
@@ -422,9 +429,10 @@
             align-items: center;
             justify-content: center;
         }
-        body.theme-night-clock .col-hero {
-            height: auto;
+        body.theme-night-clock .hero-center-wrap {
+            width: 100%;
             justify-content: center;
+            align-items: center;
         }
         body.theme-night-clock #clock {
             font-size: 315px;
@@ -454,7 +462,7 @@
             
             <!-- BAL OLDAL: IDŐ ÉS NAPÁLLÁS ADATOK -->
             <div class="split-col col-left">
-                <div>
+                <div class="hero-center-wrap">
                     <div class="col-hero">
                         <div id="clock">00:00</div>
                     </div>
@@ -478,8 +486,8 @@
                         <span class="meta-val" id="daylight-dur">-- ó -- p</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-label">🌙 Éjszakai mód</span>
-                        <span class="meta-val">22:00 – 05:30</span>
+                        <span class="meta-label">🌙 Éjszaka hossza</span>
+                        <span class="meta-val" id="nightlight-dur">-- ó -- p</span>
                     </div>
                 </div>
             </div>
@@ -489,7 +497,7 @@
 
             <!-- JOBB OLDAL: AKTUÁLIS IDŐJÁRÁS ÉS RÉSZLETEK -->
             <div class="split-col col-right">
-                <div>
+                <div class="hero-center-wrap">
                     <div class="col-hero">
                         <div class="main-icon-wrap" id="main-icon"></div>
                         <div class="temp-main"><span id="current-temp">--</span>°</div>
@@ -786,7 +794,7 @@
             document.getElementById("today-min").innerText = Math.round(data.daily.temperature_2m_min[0]);
             document.getElementById("today-max").innerText = Math.round(data.daily.temperature_2m_max[0]);
 
-            // Napkelte és Napnyugta kiszámítása
+            // Napkelte, Napnyugta, Nappal és Éjszaka hossza
             if (data.daily.sunrise && data.daily.sunset) {
                 var srStr = data.daily.sunrise[0].split("T")[1];
                 var ssStr = data.daily.sunset[0].split("T")[1];
@@ -795,11 +803,16 @@
 
                 var srParts = srStr.split(":");
                 var ssParts = ssStr.split(":");
-                var diffMins = (parseInt(ssParts[0], 10) * 60 + parseInt(ssParts[1], 10)) - (parseInt(srParts[0], 10) * 60 + parseInt(srParts[1], 10));
-                if (diffMins > 0) {
-                    var dH = Math.floor(diffMins / 60);
-                    var dM = diffMins % 60;
+                var dayMins = (parseInt(ssParts[0], 10) * 60 + parseInt(ssParts[1], 10)) - (parseInt(srParts[0], 10) * 60 + parseInt(srParts[1], 10));
+                if (dayMins > 0) {
+                    var dH = Math.floor(dayMins / 60);
+                    var dM = dayMins % 60;
                     document.getElementById("daylight-dur").innerText = dH + " ó " + dM + " p";
+
+                    var nightMins = (24 * 60) - dayMins;
+                    var nH = Math.floor(nightMins / 60);
+                    var nM = nightMins % 60;
+                    document.getElementById("nightlight-dur").innerText = nH + " ó " + nM + " p";
                 }
             }
 
