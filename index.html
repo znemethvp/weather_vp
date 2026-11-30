@@ -44,7 +44,7 @@
         }
 
         /* =========================================================
-           HARDVERESEN GYORSÍTOTT HÁTTÉR ANIMÁCIÓ RÉTEG (GPU-KÍMÉLŐ)
+           HARDVERESEN GYORSÍTOTT HÁTTÉR ANIMÁCIÓ RÉTEG
            ========================================================= */
         #sky-effects {
             position: absolute;
@@ -57,7 +57,6 @@
             overflow: hidden;
         }
 
-        /* 1. Napfény aura (Derült nappal) */
         .sun-glow {
             position: absolute;
             top: -160px;
@@ -78,7 +77,6 @@
             50% { transform: scale3d(1.12, 1.12, 1); opacity: 1; }
         }
 
-        /* 2. Átúszó felhőrétegek (Felhős / borult) */
         .cloud-layer {
             position: absolute;
             border-radius: 50%;
@@ -95,7 +93,6 @@
             to { transform: translate3d(1250px, 0, 0); }
         }
 
-        /* 3. Esőcseppek (Eső / zápor) */
         .rain-drop {
             position: absolute;
             top: -80px;
@@ -114,7 +111,6 @@
             to { transform: translate3d(-140px, 900px, 0) rotate(12deg); }
         }
 
-        /* 4. Hópelyhek (Havazás) */
         .snow-flake {
             position: absolute;
             top: -20px;
@@ -134,7 +130,6 @@
             100% { transform: translate3d(-15px, 850px, 0); }
         }
 
-        /* 5. Csillagok (Tiszta este 22:00-ig) */
         .night-star {
             position: absolute;
             border-radius: 50%;
@@ -152,7 +147,7 @@
         }
 
         /* =========================================================
-           TARTALMI RÉTEG (NAGY ÓRA & AKTUÁLIS, KISEBB ELŐREJELZÉS)
+           SZIMMETRIKUS FELSŐ SZEKCIÓ (KÖZÉPRE IGAZÍTOTT FŐ ADATOKKAL)
            ========================================================= */
         .content-layer {
             position: relative;
@@ -163,86 +158,133 @@
             justify-content: space-between;
         }
 
-        /* Felső szekció: Domináns óra és aktuális időjárás */
         .top-section {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 10px 0 22px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            align-items: stretch;
+            padding: 6px 0 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             flex: 1;
         }
-        .clock-box {
-            text-align: left;
-        }
-        #clock {
-            font-size: 158px;
-            font-weight: 300;
-            line-height: 0.92;
-            letter-spacing: -4px;
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
-        }
-        #night-summary {
-            display: none;
-        }
-        #date {
-            font-size: 28px;
-            font-weight: 400;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 14px;
-            text-transform: capitalize;
-        }
-        .location-tag {
-            display: block;
-            margin-top: 6px;
-            font-size: 17px;
-            color: #99ccff;
-            font-weight: 500;
+
+        .split-col {
+            width: 47.5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        .current-weather {
-            display: flex;
-            align-items: center;
-            text-align: right;
+        /* Középső kulturált, vékony függőleges elválasztóvonal */
+        .vertical-divider {
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.04) 0%,
+                rgba(255, 255, 255, 0.28) 25%,
+                rgba(255, 255, 255, 0.28) 75%,
+                rgba(255, 255, 255, 0.04) 100%
+            );
+            margin: 6px 0;
         }
-        .weather-details {
-            margin-right: 22px;
-        }
-        #weather-desc {
-            font-size: 34px;
-            font-weight: 500;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-        .sub-details {
-            font-size: 18px;
-            color: rgba(255, 255, 255, 0.82);
-            line-height: 1.45;
-        }
-        .main-icon-wrap {
-            width: 132px;
-            height: 132px;
+
+        /* Felső fő sor mindkét oszlopban középre igazítva */
+        .col-hero {
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .temp-main {
-            font-size: 158px;
-            font-weight: 300;
-            line-height: 0.92;
-            margin-left: 12px;
-            letter-spacing: -4px;
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+            height: 145px;
         }
 
-        /* Kártyák */
+        #clock {
+            font-size: 148px;
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .main-icon-wrap {
+            width: 122px;
+            height: 122px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+        }
+
+        .temp-main {
+            font-size: 148px;
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Középső alcím sor szintén középre igazítva mindkét blokkban */
+        .col-subtitle {
+            margin: 10px 0 14px 0;
+            text-align: center;
+        }
+        #date {
+            font-size: 26px;
+            font-weight: 500;
+            color: #ffffff;
+            text-transform: capitalize;
+        }
+        .sub-accent-left {
+            font-size: 16px;
+            color: #99ccff;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        #weather-desc {
+            font-size: 26px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+        .location-tag {
+            font-size: 16px;
+            color: #99ccff;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Alsó szimmetrikus adatrács (2x2 mindkét oldalon) */
+        .meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 12px;
+        }
+        .meta-item {
+            width: 48%;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 4px 0;
+            font-size: 16px;
+        }
+        .meta-label {
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 400;
+        }
+        .meta-val {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        #night-summary {
+            display: none;
+        }
+
+        /* Kártyák (alsó előrejelzések) */
         .glass-card {
             background: rgba(15, 25, 40, 0.28);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 15px;
         }
 
-        /* Kompaktabb óránkénti előrejelzés */
         .hourly-section {
             display: flex;
             justify-content: space-between;
@@ -250,7 +292,7 @@
         }
         .hour-card {
             width: 15.4%;
-            padding: 11px 6px;
+            padding: 10px 6px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -263,9 +305,9 @@
             color: rgba(255, 255, 255, 0.8);
         }
         .hour-icon-wrap {
-            width: 38px;
-            height: 38px;
-            margin: 6px 0;
+            width: 36px;
+            height: 36px;
+            margin: 5px 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -275,7 +317,6 @@
             font-weight: 600;
         }
 
-        /* Kompaktabb 4 napos előrejelzés */
         .daily-section {
             display: flex;
             justify-content: space-between;
@@ -283,7 +324,7 @@
         }
         .day-card {
             width: 23.8%;
-            padding: 11px 15px;
+            padding: 10px 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -300,8 +341,8 @@
             text-transform: capitalize;
         }
         .day-icon-wrap {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -350,8 +391,7 @@
         }
 
         /* =========================================================
-           ÉJSZAKAI ÜZEMMÓD (22:00 - 05:30):
-           Nulla animáció, koromfekete háttér, óriási vastag középszürke óra
+           ÉJSZAKAI ÜZEMMÓD (22:00 - 05:30)
            ========================================================= */
         body.theme-night-clock {
             background: #000000 !important;
@@ -359,23 +399,32 @@
             justify-content: center;
             align-items: center;
         }
-        body.theme-night-clock #sky-effects {
+        body.theme-night-clock #sky-effects,
+        body.theme-night-clock .vertical-divider,
+        body.theme-night-clock .col-right,
+        body.theme-night-clock .col-subtitle,
+        body.theme-night-clock .meta-grid,
+        body.theme-night-clock .hourly-section,
+        body.theme-night-clock .daily-section,
+        body.theme-night-clock #status-bar {
             display: none !important;
         }
-        body.theme-night-clock .content-layer {
+        body.theme-night-clock .content-layer,
+        body.theme-night-clock .top-section {
+            border: none;
+            padding: 0;
             justify-content: center;
             align-items: center;
             width: 100%;
         }
-        body.theme-night-clock .top-section {
-            border-bottom: none;
-            padding: 0;
+        body.theme-night-clock .col-left {
+            width: 100%;
+            align-items: center;
             justify-content: center;
-            width: 100%;
         }
-        body.theme-night-clock .clock-box {
-            text-align: center;
-            width: 100%;
+        body.theme-night-clock .col-hero {
+            height: auto;
+            justify-content: center;
         }
         body.theme-night-clock #clock {
             font-size: 315px;
@@ -392,14 +441,7 @@
             font-weight: 600;
             color: #454a50;
             letter-spacing: -0.5px;
-        }
-        body.theme-night-clock #date,
-        body.theme-night-clock .location-tag,
-        body.theme-night-clock .current-weather,
-        body.theme-night-clock .hourly-section,
-        body.theme-night-clock .daily-section,
-        body.theme-night-clock #status-bar {
-            display: none !important;
+            text-align: center;
         }
     </style>
 </head>
@@ -409,23 +451,74 @@
 
     <div class="content-layer">
         <div class="top-section">
-            <div class="clock-box">
-                <div id="clock">00:00</div>
-                <div id="night-summary">--° • Betöltés</div>
-                <div id="date">Betöltés...</div>
-                <div class="location-tag">📍 Veszprém, Csalogány utca</div>
-            </div>
-            <div class="current-weather">
-                <div class="weather-details">
-                    <div id="weather-desc">--</div>
-                    <div class="sub-details">
-                        Hőérzet: <span id="apparent-temp">--</span>° • Páratartalom: <span id="humidity">--</span>%<br>
-                        Szél: <span id="wind-speed">--</span> km/h • Ma: <span id="today-min">--</span>° / <span id="today-max">--</span>°
+            
+            <!-- BAL OLDAL: IDŐ ÉS NAPÁLLÁS ADATOK -->
+            <div class="split-col col-left">
+                <div>
+                    <div class="col-hero">
+                        <div id="clock">00:00</div>
+                    </div>
+                    <div id="night-summary">--° • Betöltés</div>
+                    <div class="col-subtitle">
+                        <div id="date">Betöltés...</div>
+                        <div class="sub-accent-left" id="week-info">--. hét</div>
                     </div>
                 </div>
-                <div class="main-icon-wrap" id="main-icon"></div>
-                <div class="temp-main"><span id="current-temp">--</span>°</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">🌅 Napkelte</span>
+                        <span class="meta-val" id="sunrise-time">--:--</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">🌇 Napnyugta</span>
+                        <span class="meta-val" id="sunset-time">--:--</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">☀️ Nappal hossza</span>
+                        <span class="meta-val" id="daylight-dur">-- ó -- p</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">🌙 Éjszakai mód</span>
+                        <span class="meta-val">22:00 – 05:30</span>
+                    </div>
+                </div>
             </div>
+
+            <!-- KÖZÉPSŐ KULTURÁLT VÉKONY ELVÁLASZTÓVONAL -->
+            <div class="vertical-divider"></div>
+
+            <!-- JOBB OLDAL: AKTUÁLIS IDŐJÁRÁS ÉS RÉSZLETEK -->
+            <div class="split-col col-right">
+                <div>
+                    <div class="col-hero">
+                        <div class="main-icon-wrap" id="main-icon"></div>
+                        <div class="temp-main"><span id="current-temp">--</span>°</div>
+                    </div>
+                    <div class="col-subtitle">
+                        <div id="weather-desc">--</div>
+                        <div class="location-tag">📍 Veszprém, Csalogány utca</div>
+                    </div>
+                </div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">🌡️ Hőérzet</span>
+                        <span class="meta-val"><span id="apparent-temp">--</span>°C</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">💧 Páratartalom</span>
+                        <span class="meta-val"><span id="humidity">--</span>%</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">💨 Szélsebesség</span>
+                        <span class="meta-val"><span id="wind-speed">--</span> km/h</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">📊 Mai min / max</span>
+                        <span class="meta-val"><span id="today-min">--</span>° / <span id="today-max">--</span>°</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="hourly-section" id="hourly-container"></div>
@@ -445,7 +538,14 @@
         var daysHu = ["Vasárnap", "Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat"];
         var monthsHu = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
 
-        // Apple-stílusú SVG ikonok
+        function getWeekNumber(d) {
+            var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            var dayNum = date.getUTCDay() || 7;
+            date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+            var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+            return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+        }
+
         function getSvgIcon(code, isDay) {
             var uid = Math.floor(Math.random() * 100000);
 
@@ -545,7 +645,6 @@
             return map[code] || { text: "Változó", shortText: "Változó", effect: "cloudy" };
         }
 
-        // Hardveresen gyorsított CSS háttéreffektek építése (csak ha változott az időjárás)
         function buildSkyEffects(mode) {
             if (mode === currentSkyMode) return;
             currentSkyMode = mode;
@@ -615,8 +714,8 @@
                 lastMinuteStr = currentMinuteStr;
                 document.getElementById("clock").innerText = currentMinuteStr;
                 document.getElementById("date").innerText = daysHu[now.getDay()] + ", " + monthsHu[now.getMonth()] + " " + now.getDate() + ".";
+                document.getElementById("week-info").innerText = now.getFullYear() + " • " + getWeekNumber(now) + ". hét";
 
-                // 22:00 - 05:30 között éjszakai óra üzemmód (nulla animáció)
                 var totalMinutes = h * 60 + m;
                 var isNightClock = (totalMinutes >= 22 * 60 || totalMinutes < 5 * 60 + 30);
 
@@ -658,7 +757,7 @@
             var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
                       "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
                       "&hourly=temperature_2m,weather_code,is_day" +
-                      "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
+                      "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset" +
                       "&timezone=Europe%2FBudapest&forecast_days=5";
 
             var xhr = new XMLHttpRequest();
@@ -686,6 +785,23 @@
             document.getElementById("weather-desc").innerText = meta.text;
             document.getElementById("today-min").innerText = Math.round(data.daily.temperature_2m_min[0]);
             document.getElementById("today-max").innerText = Math.round(data.daily.temperature_2m_max[0]);
+
+            // Napkelte és Napnyugta kiszámítása
+            if (data.daily.sunrise && data.daily.sunset) {
+                var srStr = data.daily.sunrise[0].split("T")[1];
+                var ssStr = data.daily.sunset[0].split("T")[1];
+                document.getElementById("sunrise-time").innerText = srStr;
+                document.getElementById("sunset-time").innerText = ssStr;
+
+                var srParts = srStr.split(":");
+                var ssParts = ssStr.split(":");
+                var diffMins = (parseInt(ssParts[0], 10) * 60 + parseInt(ssParts[1], 10)) - (parseInt(srParts[0], 10) * 60 + parseInt(srParts[1], 10));
+                if (diffMins > 0) {
+                    var dH = Math.floor(diffMins / 60);
+                    var dM = diffMins % 60;
+                    document.getElementById("daylight-dur").innerText = dH + " ó " + dM + " p";
+                }
+            }
 
             document.getElementById("main-icon").innerHTML = getSvgIcon(curr.weather_code, isDayNow);
 
