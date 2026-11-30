@@ -21,7 +21,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 24px 36px;
+            padding: 20px 34px;
             overflow: hidden;
             position: relative;
         }
@@ -147,7 +147,7 @@
         }
 
         /* =========================================================
-           SZIMMETRIKUS FELSŐ SZEKCIÓ (HORIZONTÁLISAN ÉS VERTIKÁLISAN IS KÖZÉPEN)
+           SZIMMETRIKUS FELSŐ SZEKCIÓ
            ========================================================= */
         .content-layer {
             position: relative;
@@ -162,8 +162,7 @@
             display: flex;
             justify-content: space-between;
             align-items: stretch;
-            padding: 6px 0 20px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 2px 0 14px 0;
             flex: 1;
         }
 
@@ -174,7 +173,6 @@
             justify-content: space-between;
         }
 
-        /* Középső kulturált, vékony függőleges elválasztóvonal */
         .vertical-divider {
             width: 1px;
             background: linear-gradient(
@@ -184,10 +182,9 @@
                 rgba(255, 255, 255, 0.28) 75%,
                 rgba(255, 255, 255, 0.04) 100%
             );
-            margin: 6px 0;
+            margin: 4px 0;
         }
 
-        /* Vertikálisan és horizontálisan is középre igazító fő blokk */
         .hero-center-wrap {
             flex: 1;
             display: flex;
@@ -203,7 +200,7 @@
         }
 
         #clock {
-            font-size: 148px;
+            font-size: 138px;
             font-weight: 300;
             line-height: 0.92;
             letter-spacing: -4px;
@@ -211,66 +208,64 @@
         }
 
         .main-icon-wrap {
-            width: 122px;
-            height: 122px;
+            width: 112px;
+            height: 112px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 14px;
+            margin-right: 12px;
         }
 
         .temp-main {
-            font-size: 148px;
+            font-size: 138px;
             font-weight: 300;
             line-height: 0.92;
             letter-spacing: -4px;
             text-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
         }
 
-        /* Alcím sor mindkét blokkban középre igazítva */
         .col-subtitle {
-            margin-top: 12px;
+            margin-top: 10px;
             text-align: center;
         }
         #date {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 500;
             color: #ffffff;
             text-transform: capitalize;
         }
         .sub-accent-left {
-            font-size: 16px;
+            font-size: 15px;
             color: #99ccff;
             font-weight: 500;
-            margin-top: 4px;
+            margin-top: 3px;
         }
         #weather-desc {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 500;
             color: #ffffff;
         }
         .location-tag {
-            font-size: 16px;
+            font-size: 15px;
             color: #99ccff;
             font-weight: 500;
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
-        /* Alsó szimmetrikus adatrács (2x2 mindkét oldalon) */
         .meta-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             border-top: 1px solid rgba(255, 255, 255, 0.12);
-            padding-top: 12px;
+            padding-top: 10px;
         }
         .meta-item {
             width: 48%;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            padding: 4px 0;
-            font-size: 16px;
+            padding: 3px 0;
+            font-size: 15px;
         }
         .meta-label {
             color: rgba(255, 255, 255, 0.65);
@@ -285,53 +280,52 @@
             display: none;
         }
 
-        /* Kártyák (alsó előrejelzések) */
+        /* Kártyák */
         .glass-card {
-            background: rgba(15, 25, 40, 0.28);
+            background: rgba(15, 25, 40, 0.32);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 15px;
         }
 
-        .hourly-section {
+        /* =========================================================
+           24 ÓRÁS HŐMÉRSÉKLETI GÖRBE KÁRTYA
+           ========================================================= */
+        .hourly-chart-card {
+            width: 100%;
+            padding: 10px 16px 8px 16px;
+            margin-bottom: 10px;
+        }
+        .chart-header {
             display: flex;
             justify-content: space-between;
-            padding: 14px 0 10px 0;
-        }
-        .hour-card {
-            width: 15.4%;
-            padding: 10px 6px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            margin-bottom: 4px;
         }
-        .hour-time {
-            font-size: 16px;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.8);
-        }
-        .hour-icon-wrap {
-            width: 36px;
-            height: 36px;
-            margin: 5px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hour-temp {
-            font-size: 21px;
+        .chart-title {
+            font-size: 13px;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .chart-range-badge {
+            font-size: 13px;
+            font-weight: 600;
+            color: #8cc4ff;
+        }
+        #hourly-chart-wrap {
+            width: 100%;
+            height: 158px;
         }
 
+        /* 4 napos előrejelzés */
         .daily-section {
             display: flex;
             justify-content: space-between;
-            padding-top: 4px;
         }
         .day-card {
             width: 23.8%;
-            padding: 10px 15px;
+            padding: 9px 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -340,16 +334,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .day-name {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 500;
             text-transform: capitalize;
         }
         .day-icon-wrap {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -360,15 +354,15 @@
             justify-content: space-between;
         }
         .temp-min {
-            font-size: 16px;
+            font-size: 15px;
             color: rgba(255, 255, 255, 0.6);
             font-weight: 500;
-            width: 32px;
+            width: 30px;
         }
         .temp-max {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            width: 32px;
+            width: 30px;
             text-align: right;
         }
         .temp-bar-bg {
@@ -390,8 +384,8 @@
 
         #status-bar {
             position: absolute;
-            bottom: 5px;
-            right: 36px;
+            bottom: 4px;
+            right: 34px;
             font-size: 10px;
             color: rgba(255, 255, 255, 0.3);
             z-index: 2;
@@ -411,7 +405,7 @@
         body.theme-night-clock .col-right,
         body.theme-night-clock .col-subtitle,
         body.theme-night-clock .meta-grid,
-        body.theme-night-clock .hourly-section,
+        body.theme-night-clock .hourly-chart-card,
         body.theme-night-clock .daily-section,
         body.theme-night-clock #status-bar {
             display: none !important;
@@ -492,7 +486,7 @@
                 </div>
             </div>
 
-            <!-- KÖZÉPSŐ KULTURÁLT VÉKONY ELVÁLASZTÓVONAL -->
+            <!-- KÖZÉPSŐ VÉKONY ELVÁLASZTÓVONAL -->
             <div class="vertical-divider"></div>
 
             <!-- JOBB OLDAL: AKTUÁLIS IDŐJÁRÁS ÉS RÉSZLETEK -->
@@ -529,8 +523,16 @@
 
         </div>
 
-        <div class="hourly-section" id="hourly-container"></div>
+        <!-- KÖZÉPSŐ SZEKCIÓ: 24 ÓRÁS HŐMÉRSÉKLETI GÖRBE -->
+        <div class="glass-card hourly-chart-card">
+            <div class="chart-header">
+                <span class="chart-title">Következő 24 óra hőmérséklete (°C)</span>
+                <span class="chart-range-badge" id="chart-range-text">--° – --°</span>
+            </div>
+            <div id="hourly-chart-wrap"></div>
+        </div>
 
+        <!-- ALSÓ SZEKCIÓ: 4 NAPOS ELŐREJELZÉS -->
         <div class="daily-section" id="daily-container"></div>
     </div>
 
@@ -619,6 +621,205 @@
             }
 
             return '<svg viewBox="0 0 100 100" width="100%" height="100%">' + defs + bodySvg + '</svg>';
+        }
+
+        // Kompakt, éles mini SVG ikonok a 24 órás grafikon tetejére
+        function getMiniChartIcon(code, isDay, cx, cy) {
+            var sun = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                '<circle cx="0" cy="0" r="5.5" fill="#FFD60A"/>' +
+                '<g stroke="#FFD60A" stroke-width="1.6" stroke-linecap="round">' +
+                '<line x1="0" y1="-9" x2="0" y2="-7.2"/><line x1="0" y1="7.2" x2="0" y2="9"/>' +
+                '<line x1="-9" y1="0" x2="-7.2" y2="0"/><line x1="7.2" y1="0" x2="9" y2="0"/>' +
+                '<line x1="-6.4" y1="-6.4" x2="-5" y2="-5"/><line x1="5" y1="5" x2="6.4" y2="6.4"/>' +
+                '<line x1="6.4" y1="-6.4" x2="5" y2="-5"/><line x1="-5" y1="5" x2="-6.4" y2="6.4"/>' +
+                '</g></g>';
+
+            var moon = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                '<path d="M2 -7 A7.5 7.5 0 1 0 7 4 A6 6 0 1 1 2 -7 Z" fill="#E2EAF4"/>' +
+                '<circle cx="5" cy="-5" r="1" fill="#FFF9D6"/>' +
+                '</g>';
+
+            var cloud = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                '<path d="M-6 5 H7 A4.5 4.5 0 0 0 6.5 -3.8 A6.5 6.5 0 0 0 -6.2 -5 A5 5 0 0 0 -6 5 Z" fill="#D8E2EE"/>' +
+                '</g>';
+
+            var partly = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                (isDay ? '<circle cx="-3" cy="-3" r="4.5" fill="#FFD60A"/>' : '<path d="M-2 -8 A5 5 0 1 0 2 -1 A4 4 0 1 1 -2 -8 Z" fill="#E2EAF4"/>') +
+                '<path d="M-5 6 H7 A4 4 0 0 0 6.5 -2 A5.5 5.5 0 0 0 -5 -3 A4.2 4.2 0 0 0 -5 6 Z" fill="#E6EEF8"/>' +
+                '</g>';
+
+            var rain = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                '<path d="M-6 3 H7 A4.2 4.2 0 0 0 6.5 -5 A6 6 0 0 0 -6 -6 A4.5 4.5 0 0 0 -6 3 Z" fill="#B8C7D9"/>' +
+                '<g stroke="#5AC8FA" stroke-width="1.6" stroke-linecap="round">' +
+                '<line x1="-3" y1="5" x2="-4.5" y2="9"/><line x1="2" y1="5" x2="0.5" y2="9"/>' +
+                '</g></g>';
+
+            var snow = '<g transform="translate(' + cx + ',' + cy + ')">' +
+                '<path d="M-6 3 H7 A4.2 4.2 0 0 0 6.5 -5 A6 6 0 0 0 -6 -6 A4.5 4.5 0 0 0 -6 3 Z" fill="#D8E2EE"/>' +
+                '<circle cx="-2.5" cy="7" r="1.2" fill="#FFFFFF"/><circle cx="2.5" cy="7.5" r="1.2" fill="#FFFFFF"/>' +
+                '</g>';
+
+            if (code === 0) return isDay ? sun : moon;
+            if (code === 1 || code === 2) return partly;
+            if (code === 3 || code === 45 || code === 48) return cloud;
+            if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return rain;
+            if ((code >= 71 && code <= 77) || code === 85 || code === 86) return snow;
+            return isDay ? sun : moon;
+        }
+
+        // Sima Catmull-Rom -> Bézier görbe generátor
+        function buildSmoothPath(pts) {
+            if (pts.length === 0) return "";
+            var d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+            for (var i = 0; i < pts.length - 1; i++) {
+                var p0 = (i === 0) ? pts[0] : pts[i - 1];
+                var p1 = pts[i];
+                var p2 = pts[i + 1];
+                var p3 = (i + 2 < pts.length) ? pts[i + 2] : p2;
+
+                var cp1x = p1.x + (p2.x - p0.x) / 6;
+                var cp1y = p1.y + (p2.y - p0.y) / 6;
+                var cp2x = p2.x - (p3.x - p1.x) / 6;
+                var cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                d += " C " + cp1x.toFixed(1) + " " + cp1y.toFixed(1) + ", " +
+                     cp2x.toFixed(1) + " " + cp2y.toFixed(1) + ", " +
+                     p2.x.toFixed(1) + " " + p2.y.toFixed(1);
+            }
+            return d;
+        }
+
+        // Apple Weather stílusú 24 órás grafikon renderelése
+        function render24HourChart(data) {
+            var nowMs = new Date().getTime();
+            var startIdx = 0;
+
+            for (var i = 0; i < data.hourly.time.length; i++) {
+                var tMs = new Date(data.hourly.time[i]).getTime();
+                if (tMs >= nowMs - 30 * 60 * 1000) {
+                    startIdx = i;
+                    break;
+                }
+            }
+
+            var slice = [];
+            for (var j = startIdx; j < startIdx + 25 && j < data.hourly.time.length; j++) {
+                slice.push({
+                    time: new Date(data.hourly.time[j]),
+                    temp: data.hourly.temperature_2m[j],
+                    code: data.hourly.weather_code[j],
+                    isDay: (data.hourly.is_day[j] === 1)
+                });
+            }
+
+            if (slice.length < 2) return;
+
+            var minVal = 999;
+            var maxVal = -999;
+            var minIdx = 0;
+            var maxIdx = 0;
+
+            for (var k = 0; k < slice.length; k++) {
+                if (slice[k].temp < minVal) {
+                    minVal = slice[k].temp;
+                    minIdx = k;
+                }
+                if (slice[k].temp > maxVal) {
+                    maxVal = slice[k].temp;
+                    maxIdx = k;
+                }
+            }
+
+            document.getElementById("chart-range-text").innerText = Math.round(minVal) + "° – " + Math.round(maxVal) + "°";
+
+            // Y tengely szép 3 fokos lépésközökkel (ahogy a mintaképen: -12, -9, -6, -3, 0, 3, 6, 9, 12)
+            var step = 3;
+            var yMin = Math.floor((minVal - 1.5) / step) * step;
+            var yMax = Math.ceil((maxVal + 1.5) / step) * step;
+            if (yMax - yMin < 9) {
+                yMax = yMin + 9;
+            }
+
+            var W = 920;
+            var H = 158;
+            var padLeft = 14;
+            var padRight = 46;
+            var padTop = 34;
+            var padBottom = 24;
+            var plotW = W - padLeft - padRight;
+            var plotH = H - padTop - padBottom;
+
+            function getX(idx) {
+                return padLeft + (idx / (slice.length - 1)) * plotW;
+            }
+            function getY(val) {
+                return padTop + ((yMax - val) / (yMax - yMin)) * plotH;
+            }
+
+            var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%">';
+            svg += '<defs>' +
+                '<linearGradient id="curveFillGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+                '<stop offset="0%" stop-color="#4da6ff" stop-opacity="0.42"/>' +
+                '<stop offset="100%" stop-color="#4da6ff" stop-opacity="0.04"/>' +
+                '</linearGradient>' +
+                '</defs>';
+
+            // Vízszintes rácsvonalak és jobb oldali hőmérséklet-feliratok
+            for (var tick = yMin; tick <= yMax; tick += step) {
+                var ty = getY(tick);
+                svg += '<line x1="' + padLeft + '" y1="' + ty.toFixed(1) + '" x2="' + (W - padRight) + '" y2="' + ty.toFixed(1) + '" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>';
+                svg += '<text x="' + (W - padRight + 8) + '" y="' + (ty + 4).toFixed(1) + '" fill="rgba(255,255,255,0.6)" font-size="12" font-weight="500">' + tick + '°</text>';
+            }
+
+            // Függőleges szaggatott rácsvonalak és alsó óra feliratok (3 óránként)
+            for (var idx = 0; idx < slice.length; idx += 3) {
+                var vx = getX(idx);
+                svg += '<line x1="' + vx.toFixed(1) + '" y1="' + padTop + '" x2="' + vx.toFixed(1) + '" y2="' + (H - padBottom) + '" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3,3"/>';
+                var hr = String(slice[idx].time.getHours());
+                if (hr.length < 2) hr = "0" + hr;
+                var labelText = (idx === 0) ? "Most" : hr;
+                svg += '<text x="' + vx.toFixed(1) + '" y="' + (H - 5) + '" fill="rgba(255,255,255,0.65)" font-size="12" font-weight="600" text-anchor="middle">' + labelText + '</text>';
+            }
+
+            // Felső ikonsor (2 óránként)
+            for (var ic = 0; ic < slice.length; ic += 2) {
+                var ix = getX(ic);
+                svg += getMiniChartIcon(slice[ic].code, slice[ic].isDay, ix.toFixed(1), 13);
+            }
+
+            // Görbe pontok kiszámítása
+            var pts = [];
+            for (var p = 0; p < slice.length; p++) {
+                pts.push({ x: getX(p), y: getY(slice[p].temp) });
+            }
+
+            var linePath = buildSmoothPath(pts);
+            var areaPath = linePath +
+                " L " + pts[pts.length - 1].x.toFixed(1) + " " + (H - padBottom) +
+                " L " + pts[0].x.toFixed(1) + " " + (H - padBottom) + " Z";
+
+            // Kitöltés és vastag kék görbe
+            svg += '<path d="' + areaPath + '" fill="url(#curveFillGrad)"/>';
+            svg += '<path d="' + linePath + '" fill="none" stroke="#4da6ff" stroke-width="4" stroke-linecap="round"/>';
+
+            // "A" (Alacsony / Minimum) és "M" (Magas / Maximum) jelölők a görbén
+            var minPt = pts[minIdx];
+            var maxPt = pts[maxIdx];
+
+            // A - Minimum pont
+            var aLabelY = (minPt.y > H - padBottom - 16) ? (minPt.y - 11) : (minPt.y + 19);
+            svg += '<circle cx="' + minPt.x.toFixed(1) + '" cy="' + minPt.y.toFixed(1) + '" r="6" fill="#0d1b2a" stroke="#4da6ff" stroke-width="3"/>';
+            svg += '<text x="' + minPt.x.toFixed(1) + '" y="' + aLabelY.toFixed(1) + '" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">A ' + Math.round(minVal) + '°</text>';
+
+            // M - Maximum pont (ha nem ugyanaz a pont)
+            if (maxIdx !== minIdx) {
+                var mLabelY = (maxPt.y < padTop + 16) ? (maxPt.y + 19) : (maxPt.y - 11);
+                svg += '<circle cx="' + maxPt.x.toFixed(1) + '" cy="' + maxPt.y.toFixed(1) + '" r="6" fill="#0d1b2a" stroke="#4da6ff" stroke-width="3"/>';
+                svg += '<text x="' + maxPt.x.toFixed(1) + '" y="' + mLabelY.toFixed(1) + '" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">M ' + Math.round(maxVal) + '°</text>';
+            }
+
+            svg += '</svg>';
+            document.getElementById("hourly-chart-wrap").innerHTML = svg;
         }
 
         function getWeatherMeta(code) {
@@ -794,7 +995,6 @@
             document.getElementById("today-min").innerText = Math.round(data.daily.temperature_2m_min[0]);
             document.getElementById("today-max").innerText = Math.round(data.daily.temperature_2m_max[0]);
 
-            // Napkelte, Napnyugta, Nappal és Éjszaka hossza
             if (data.daily.sunrise && data.daily.sunset) {
                 var srStr = data.daily.sunrise[0].split("T")[1];
                 var ssStr = data.daily.sunset[0].split("T")[1];
@@ -821,29 +1021,8 @@
             lastMinuteStr = "";
             applyThemeAndTime();
 
-            // Óránkénti előrejelzés
-            var hourlyHtml = "";
-            var count = 0;
-            for (var i = 0; i < data.hourly.time.length; i++) {
-                var itemDate = new Date(data.hourly.time[i]);
-                if (itemDate.getTime() > new Date().getTime() && count < 6) {
-                    if (i % 2 === 0) {
-                        var h = String(itemDate.getHours());
-                        if (h.length < 2) h = "0" + h;
-                        var hIsDay = (data.hourly.is_day[i] === 1);
-                        var hSvg = getSvgIcon(data.hourly.weather_code[i], hIsDay);
-                        var hTemp = Math.round(data.hourly.temperature_2m[i]);
-
-                        hourlyHtml += '<div class="glass-card hour-card">' +
-                                      '<div class="hour-time">' + h + ':00</div>' +
-                                      '<div class="hour-icon-wrap">' + hSvg + '</div>' +
-                                      '<div class="hour-temp">' + hTemp + '°</div>' +
-                                      '</div>';
-                        count++;
-                    }
-                }
-            }
-            document.getElementById("hourly-container").innerHTML = hourlyHtml;
+            // 24 órás grafikon kirajzolása az aktuális órától
+            render24HourChart(data);
 
             // 4 napos előrejelzés
             var weekMin = 100;
