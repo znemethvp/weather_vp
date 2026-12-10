@@ -138,7 +138,7 @@ body.theme-night-clock #night-summary{display:block;margin-top:28px;font-size:56
  </div>
  <div class="glass-card hourly-chart-card">
   <div class="chart-header">
-   <span class="chart-title">Következő 24 óra: hőmérséklet (°C) és csapadék-valószínűség</span>
+   <span class="chart-title">Következő 12 óra: hőmérséklet (°C) és csapadék-valószínűség</span>
    <span class="chart-range-badge" id="chart-range-text">--° – --°</span>
   </div>
   <div id="hourly-chart-wrap"></div>
@@ -233,7 +233,7 @@ function render24HourChart(data) {
     if (data.hourly.time[i] >= nowHour) { startIdx = i; break; }
   }
   var slice = [];
-  for (var j = startIdx; j < startIdx + 25 && j < data.hourly.time.length; j++) {
+  for (var j = startIdx; j < startIdx + 13 && j < data.hourly.time.length; j++) {
     slice.push({
       hour: data.hourly.time[j].slice(11, 13),
       temp: data.hourly.temperature_2m[j],
@@ -273,7 +273,7 @@ function render24HourChart(data) {
     s += '<line x1="' + vx.toFixed(1) + '" y1="' + padT + '" x2="' + vx.toFixed(1) + '" y2="' + (H - padB) + '" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3,3"/>';
     s += '<text x="' + vx.toFixed(1) + '" y="' + (H - 5) + '" fill="rgba(255,255,255,0.65)" font-size="12" font-weight="600" text-anchor="middle">' + (i === 0 ? "Most" : slice[i].hour) + '</text>';
   }
-  for (i = 0; i < slice.length; i += 2) {
+  for (i = 0; i < slice.length; i++) {
     s += getMiniChartIcon(slice[i].code, slice[i].isDay, getX(i).toFixed(1), 13);
   }
 
@@ -283,7 +283,7 @@ function render24HourChart(data) {
     if (slice[i].pop < 5) continue;
     var bh = (slice[i].pop / 100) * plotH;
     s += '<rect x="' + (getX(i) - barW / 2).toFixed(1) + '" y="' + (H - padB - bh).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="rgba(140,200,255,0.30)"/>';
-    if (i % 3 === 0 && slice[i].pop >= 30) {
+    if (i % 2 === 0 && slice[i].pop >= 30) {
       s += '<text x="' + getX(i).toFixed(1) + '" y="' + (H - padB - bh - 3).toFixed(1) + '" fill="#8cc4ff" font-size="10" font-weight="600" text-anchor="middle">' + slice[i].pop + '%</text>';
     }
   }
